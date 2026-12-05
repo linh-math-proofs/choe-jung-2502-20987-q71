@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization answering Question 7.1 of Choe and Jung
+    ("A Fröberg type theorem for higher secant complexes", arXiv:2502.20987) affirmatively: every finite
+    simple graph that is F_{q,1}-, F_{q,2}-, and C_{2q+3}-free is F_{q+1,1}-free.
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "math.AC"]
+  msc2020: ["05C15", "05C69", "13F55"]
+
+sources:
+  - title: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/choe-jung-2502-20987-q71"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying mathematical note NOTE.pdf at the repository root."
+    license: "Apache-2.0"
+  - title: "A Fröberg type theorem for higher secant complexes"
+    authors:
+      - "Junho Choe"
+      - "Jaewoo Jung"
+    id: "arxiv:2502.20987"
+    type: "paper"
+    location: "https://arxiv.org/abs/2502.20987"
+    relationship: "background"
+    note: "Poses Question 7.1 (Section 7)."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound)
+    settling ChoeJung2502.main_target with ChoeJung2502.answer = true.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4.35.0 formalization verified with Comparator and NanoDa."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build, leanchecker, and Comparator + NanoDa."
+
+fidelity:
+  divergences: "None; formalizes the graph-theoretic statement of Question 7.1 of arXiv:2502.20987v2 using its Definitions 1.1, 4.1 and 4.6."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited line-by-line against arXiv:2502.20987v2, Section 1, Section 4 and Question 7.1."
+
+alignment:
+  namespace: "ChoeJung2502"
+  statements:
+    - source: "Question 7.1: F_{q,1}-, F_{q,2}- and C_{2q+3}-free graphs are F_{q+1,1}-free"
+      lean: "ChoeJung2502.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved positively (ChoeJung2502.answer = true) in Solution.lean via HelperStructure and HelperMonodromy."
+
+acknowledgements: >-
+  Question posed by Junho Choe and Jaewoo Jung. Built on Lean 4 and Mathlib.
