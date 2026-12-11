@@ -26,7 +26,7 @@ sources:
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/main/NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf at the repository root."
+    note: "Accompanying mathematical note NOTE.pdf at the repository root. Zenodo archive: https://doi.org/10.5281/zenodo.24877992."
     license: "Apache-2.0"
   - title: "A Fröberg type theorem for higher secant complexes"
     authors:
