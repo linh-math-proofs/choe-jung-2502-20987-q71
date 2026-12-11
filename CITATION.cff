@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Complete, sorry-free Lean 4 / Mathlib formalization answering Question 7.1 of Choe and Jung (\"A Fröberg type theorem for higher secant complexes\", arXiv:2502.20987) affirmatively for every integer q >= 3: every finite simple graph that is F_q,1-, F_q,2-, and C_2q+3-free is F_q+1,1-free."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/choe-jung-2502-20987-q71"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.24877992"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24877992"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "A Fröberg type theorem for higher secant complexes"
+    identifiers:
+      - type: other
+        value: "arXiv:2502.20987"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2502.20987"
