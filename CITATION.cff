@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -23,6 +24,12 @@ keywords:
 references:
   - type: article
     title: "A Fröberg type theorem for higher secant complexes"
+    authors:
+      - given-names: "Junho"
+        family-names: "Choe"
+      - given-names: "Jaewoo"
+        family-names: "Jung"
+    year: 2025
     identifiers:
       - type: other
         value: "arXiv:2502.20987"
