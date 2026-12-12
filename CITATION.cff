@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
+title: "Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Complete, sorry-free Lean 4 / Mathlib formalization answering Question 7.1 of Choe and Jung (\"A Fröberg type theorem for higher secant complexes\", arXiv:2502.20987) affirmatively for every integer q >= 3: every finite simple graph that is F_q,1-, F_q,2-, and C_2q+3-free is F_q+1,1-free."
+abstract: "Question 7.1 of Choe and Jung (A Fröberg type theorem for higher secant complexes, arXiv:2502.20987) asks whether for every integer q ≥ 3, every F_q,1-, F_q,2-, and C_2q+3-free finite simple graph is necessarily F_q+1,1-free. We answer this question affirmatively by proving a sharper classification valid for all q ≥ 1: among F_q,1- and F_q,2-free finite simple graphs, the odd cycle C_2q+3 is the unique member of F_q+1,1. Consequently, the lower-secant assumption in Corollary 1.4 of Choe and Jung can be removed unconditionally, so property N_q+1,p of S(σ_q Δ) always implies property N_q+2,p-2 of S(σ_q+1 Δ) for all q ≥ 1 and p ≥ 3. Our proof is completely elementary and avoids the Strong Perfect Graph Theorem: gallery connectivity from F_q,2-freeness locks proper (q+1)-colorings of vertex-deleted complements, forcing |V(G)| = 2q+3, factor-critical connectedness, and a deterministic degree-2 cycle walk yielding G ≅ C_2q+3."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/choe-jung-2502-20987-q71"
-date-released: "2026-12-11"
+date-released: "2026-12-12"
 doi: "10.5281/zenodo.24877992"
 identifiers:
   - type: doi
@@ -21,6 +21,12 @@ keywords:
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "higher secant complexes"
+  - "property N_q+1,p"
+  - "clique cover"
+  - "critical graphs"
+  - "elementary bipartite graphs"
+  - "Stanley-Reisner ideals"
 references:
   - type: article
     title: "A Fröberg type theorem for higher secant complexes"

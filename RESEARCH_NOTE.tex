@@ -1,0 +1,180 @@
+\documentclass[reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks,
+  pdftitle={Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes},
+  pdfauthor={Linh V. H. Le}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\degG}{deg}
+
+\title[Odd-Cycle Uniqueness for Higher Secant Complexes]{Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes}
+
+\author{Linh V. H. Le}
+\address{Unaffiliated, USA}
+\email{vhlinhle@gmail.com}
+
+\subjclass[2020]{Primary 05C15, 05C69; Secondary 13F55, 05E45}
+\keywords{higher secant complexes, property $N_{q+1,p}$, clique cover, critical graphs, elementary bipartite graphs}
+
+\begin{document}
+
+\begin{abstract}
+Question~7.1 of Choe and Jung (\emph{A Fr\"{o}berg type theorem for higher secant complexes}, \texttt{arXiv:2502.20987}) asks whether for every $q \ge 3$, every \mbox{$\cF_{q,1}$-,} \mbox{$\cF_{q,2}$-,} and $C_{2q+3}$-free finite simple graph is $\cF_{q+1,1}$-free. We prove a sharper classification for all $q \ge 1$: among $\cF_{q,1}$- and $\cF_{q,2}$-free graphs, the odd cycle $C_{2q+3}$ is the unique member of $\cF_{q+1,1}$, removing the lower-secant hypothesis from Corollary~1.4 of Choe and Jung unconditionally. Our proof is elementary and avoids the Strong Perfect Graph Theorem, comparing proper $(q+1)$-colorings of two vertex-deleted complements to pin down $|V(G)| = 2q+3$, factor-critical connectedness, and a deterministic degree-$2$ cycle walk.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+For $k \ge 1$, a vertex subset $W$ of a finite simple graph $G$ is \emph{$k$-clique-coverable} if $W$ is a union of $k$ cliques of $G$, equivalently if the complement $\ol{G}[W]$ admits a proper $k$-coloring $W \to \{0, \dots, k-1\}$; a \emph{$(q+1)$-independent set} is an independent set of size $q+1$. Following Choe and Jung~\cite[Definitions~4.1 and~4.6]{CJ25}, for $q \ge 1$: $\cF_{q,1}$ is the family of graphs $H \not\cong \ol{K_{q+1}}$ such that $V(H)$ is not $q$-clique-coverable while every proper subset is (equivalently, $\ol{H} \neq K_{q+1}$ is $(q+1)$-vertex-critical); a graph on $U \sqcup W$ is \emph{elementary bipartite} of order $2j+2$ ($j \ge 1$) if $U, W$ are disjoint independent sets of size $j+1$ with $|N_H(U')| > |U'|$ for every nonempty proper subset $U' \subsetneq U$~\cite{LP77}; and $\cF_{q,2}$ consists of all disjoint unions $H \sqcup \ol{K_{q-j}}$ ($1 \le j \le q$) with $H$ elementary bipartite of order $2j+2$ and no edges between $H$ and $\ol{K_{q-j}}$.
+
+Extending Fr\"{o}berg's theorem~\cite{Fro90} on $2$-linear Stanley--Reisner ideals of chordal graphs and the linear-syzygy refinement of Eisenbud, Green, Hulek, and Popescu~\cite[Theorem~2.1]{EGHP05}, Choe and Jung~\cite[Theorem~1.3]{CJ25} showed that for the $q$-secant complex $\sigma_q \Delta(G)$ ($q \ge 1$), $S(\sigma_q\Delta(G))$ satisfies Green--Lazarsfeld property $N_{q+1,1}$ iff $G$ is $\cF_{q,1}$-free (Sturmfels and Sullivant~\cite[Theorem~3.2]{SS06}), satisfies $N_{q+1,2}$ iff $G$ is also $\cF_{q,2}$-free, and for $p \ge 3$ satisfies $N_{q+1,p}$ iff $G$ further avoids $C_{2q+i}$ ($3 \le i \le p$). To propagate $N_{q+1,p}$ of $S(\sigma_q\Delta)$ to $N_{q+2,p-2}$ of $S(\sigma_{q+1}\Delta)$ ($p \ge 3$) in~\cite[Corollary~1.4]{CJ25}, they assumed $S(\sigma_j\Delta)$ satisfies $N_{j+1,1}$ for all $2 \le j < q$. That assumption enters only in~\cite[Proposition~4.18(2)]{CJ25}, which combines the minimal-secant degree bound~\cite[Proposition~3.4 and Corollary~3.7]{SS06}, Simis and Ulrich's classification $\cF_{2,1} = \{\ol{C_{2m+1}} : m \ge 2\}$~\cite[Proposition~5.1]{SU00}, and the Strong Perfect Graph Theorem~\cite{CRST06}; it breaks down when $G$ contains smaller obstructions such as $C_5 \in \cF_{2,1}$ and never uses $\cF_{q,2}$-freeness. Answering Question~7.1 of~\cite{CJ25} ($q \ge 3$) affirmatively, we classify all $\cF_{q,1}$- and $\cF_{q,2}$-free graphs in $\cF_{q+1,1}$ for every $q \ge 1$.
+
+\begin{theorem}\label{thm:main}
+Let $q \ge 1$ be an integer and let $G = (V, E)$ be a finite simple graph such that $G \in \cF_{q+1,1}$ and $G$ is both $\cF_{q,1}$-free and $\cF_{q,2}$-free. Then $|V| = 2q+3$ and $G \cong C_{2q+3}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:q71}
+Let $q \ge 1$ be an integer (in particular, $q \ge 3$).
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+\item Every $\cF_{q,1}$-, $\cF_{q,2}$-, and $C_{2q+3}$-free finite simple graph is $\cF_{q+1,1}$-free, answering Question~7.1 of Choe and Jung~\cite{CJ25} affirmatively.
+\item For every finite simplicial complex $\Delta$ and every integer $p \ge 3$, if $S(\sigma_q \Delta)$ satisfies property $N_{q+1,p}$, then $S(\sigma_{q+1}\Delta)$ satisfies property $N_{q+2,p-2}$ (removing the lower-secant hypothesis $2 \le j < q$ from~\cite[Corollary~1.4]{CJ25}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(a), suppose $G_0$ is $\cF_{q,1}$-, $\cF_{q,2}$-, and $C_{2q+3}$-free, and assume for contradiction that some subset $W_0 \subseteq V(G_0)$ induces $G = G_0[W_0] \in \cF_{q+1,1}$. Since $\cF_{q,1}$-freeness and $\cF_{q,2}$-freeness are hereditary under induced subgraphs, Theorem~\ref{thm:main} yields $G \cong C_{2q+3}$, contradicting that $G_0$ is $C_{2q+3}$-free. For~(b), replace~\cite[Proposition~4.18]{CJ25} by part~(a) in the proof of~\cite[Corollary~1.4]{CJ25}: by~\cite[Theorem~1.3 and Lemma~2.10]{CJ25} we may pass to $\Delta = \Delta(G)$ with $G$ being $\cF_{q,1}$-, $\cF_{q,2}$-, and $C_{2q+i}$-free for $3 \le i \le p$; part~(a) gives $\cF_{q+1,1}$-freeness of $G$, while~\cite[Proposition~4.19]{CJ25} gives $\cF_{q+1,2}$-freeness when $p \ge 4$, and $C_{2(q+1)+i}$-freeness for $3 \le i \le p-2$ holds directly since $2(q+1)+i = 2q + (i+2) \le 2q+p$. Applying~\cite[Theorem~1.3]{CJ25} again concludes~(b).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $q \ge 1$ and a finite simple graph $G = (V, E)$ on $n = |V|$ vertices satisfying $G \in \cF_{q+1,1}$, $\cF_{q,1}$-freeness, and $\cF_{q,2}$-freeness. Three immediate consequences of $G \in \cF_{q+1,1}$ will be used throughout (cf.~\cite[Theorem~4.7]{CJ25}): by criticality, $\ol{G}$ admits no proper $(q+1)$-coloring, whereas $\ol{G}[S]$ admits one for every proper subset $S \subsetneq V$; we have $n \ge q+3$, since any set of at most $q+1$ vertices is covered by singletons and if $n = q+2$ then $G \not\cong \ol{K_{q+2}}$ contains an edge which with the remaining $q$ singletons covers $V$ by $q+1$ cliques; and $\alpha(G) \le q+1$, because any $(q+2)$-independent set $K \subseteq V$ satisfies $|K| = q+2 < n$ and would be covered by $q+1$ cliques, impossible since each clique meets $K$ in at most one vertex.
+
+We first deduce from $\cF_{q,1}$-freeness and criticality that $(q+1)$-independent sets separate every ordered pair of distinct vertices, which forces every color class in a vertex-deleted coloring of $\ol{G}$ to have size at least $2$ and immediately yields $n \ge 2q+3$.
+
+\begin{lemma}\label{lem:fq1}
+Under the hypotheses of Theorem~\ref{thm:main}, the following hold:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item Every subset $S \subseteq V$ containing no $(q+1)$-independent set of $G$ is $q$-clique-coverable.
+\item For every clique $C \subseteq V$ of $G$, there exists a $(q+1)$-independent set $K \subseteq V \setminus C$ of $G$.
+\item For every ordered pair of distinct vertices $x, v \in V$, there exists a $(q+1)$-independent set $K \subseteq V$ of $G$ with $x \in K$ and $v \notin K$.
+\item In every partition $V \setminus \{v\} = I_0 \sqcup \dots \sqcup I_q$ of a vertex-deleted set ($v \in V$) into $q+1$ pairwise disjoint cliques of $G$, every part satisfies $|I_r| \ge 2$, and so $n \ge 2q+3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), if $S$ is not $q$-clique-coverable, pick a minimum-cardinality subset $W \subseteq S$ that is not $q$-clique-coverable. Every proper subset of $W$ lies in $S$ and is smaller than $W$, hence is $q$-clique-coverable, and $W$ is not a $(q+1)$-independent set because $W \subseteq S$. Thus $G[W] \in \cF_{q,1}$, contradicting $\cF_{q,1}$-freeness.
+
+For~(2), if $V \setminus C$ contained no $(q+1)$-independent set, then~(1) would cover $V \setminus C$ by $q$ cliques of $G$, and adjoining $C$ would cover $V$ by $q+1$ cliques, contradicting criticality.
+
+For~(3), partition $V \setminus \{x\} = J_0 \sqcup \dots \sqcup J_q$ into $q+1$ pairwise disjoint cliques of $G$ and pick $r$ with $v \in J_r$. By~(2) applied to $J_r$, there is a $(q+1)$-independent set $K \subseteq V \setminus J_r$, so $v \notin K$. We must have $x \in K$; otherwise $K \subseteq (V \setminus \{x\}) \setminus J_r = \bigsqcup_{s \neq r} J_s$ would be a $(q+1)$-independent set covered by $q$ cliques, which is impossible.
+
+For~(4), fix $r \in \{0, \dots, q\}$. Clearly $I_r \neq \emptyset$, since replacing an empty part by $\{v\}$ would cover $V$ by $q+1$ cliques. Suppose for contradiction that $I_r = \{x\}$. Then $\{v, x\} \notin E$, else replacing $I_r$ by the clique $\{v, x\}$ covers $V$ by $q+1$ cliques. Applying~(2) to $\{x\}$ yields a $(q+1)$-independent set $K_0 \subseteq V \setminus \{x\}$; since $\alpha(G) \le q+1$, the set $K_0 \cup \{x\}$ cannot be independent, so $\{x, y\} \in E$ for some $y \in K_0$, and $y \neq v$ because $\{v, x\} \notin E$. By~(3) applied to $y \neq v$, choose a $(q+1)$-independent set $K$ with $y \in K$ and $v \notin K$. Because $\{x, y\} \in E$ and $K$ is independent, we also have $x \notin K$, so $K \subseteq \bigsqcup_{s \neq r} I_s$ is covered by $q$ cliques, impossible. Hence $|I_r| \ge 2$ for every $r$, and $n - 1 = \sum_{r=0}^q |I_r| \ge 2(q+1)$, giving $n \ge 2q+3$.
+\end{proof}
+
+Next, $\cF_{q,2}$-freeness supplies the missing structural ingredient absent from~\cite[Proposition~4.18(2)]{CJ25}: any two $(q+1)$-independent sets can be linked inside their union by single-vertex swaps, which forces any two proper $(q+1)$-colorings of $\ol{G}[S]$ that agree on one $(q+1)$-independent set to agree on every other.
+
+\begin{lemma}\label{lem:gallery}
+For any two $(q+1)$-independent sets $A, B \subseteq V$ of $G$, there exists a sequence $A = D_0, D_1, \dots, D_r = B$ ($r \ge 0$) of $(q+1)$-independent sets of $G$ such that $A \cap B \subseteq D_t \subseteq A \cup B$ for all $0 \le t \le r$ and $|D_t \cap D_{t+1}| = q$ for all $0 \le t < r$. It follows that for any subset $S \supseteq A \cup B$, any two proper $(q+1)$-colorings $c, c'$ of $\ol{G}[S]$ satisfying $c|_A = c'|_A$ also satisfy $c|_B = c'|_B$.
+\end{lemma}
+
+\begin{proof}
+We construct the sequence by strong induction on $d = (q+1) - |A \cap B| \in \{0, \dots, q+1\}$. If $d = 0$, then $A = B$ ($r = 0$); if $d = 1$, then $|A \cap B| = q$ and $D_0 = A, D_1 = B$ works ($r = 1$). Suppose $2 \le d \le q+1$, and set $I = A \cap B$ and $j = q - |I|$, so $1 \le j \le q$. Let $U = A \setminus I$ and $W = B \setminus I$. Then $U, W, I$ are pairwise disjoint independent sets of $G$ with $|U| = |W| = j+1$, $|I| = q-j$, and no edge of $G$ joins $U \cup W$ to $I$ because $U \cup I = A$ and $W \cup I = B$ are independent. Since $G$ is $\cF_{q,2}$-free, $G[A \cup B] = G[(U \cup W) \sqcup I] \notin \cF_{q,2}$, so $G[U \cup W]$ cannot be elementary bipartite with bipartition $U \sqcup W$. Hence there exists a nonempty proper subset $U' \subsetneq U$ ($1 \le |U'| \le j$) whose neighborhood $N = \{w \in W : \exists u \in U',\, \{u,w\} \in E\}$ satisfies $|N| \le |U'|$. Then
+\[
+  \bigl|U' \sqcup (W \setminus N)\bigr| = |U'| + (j + 1 - |N|) \ge j + 1 > |U'|,
+\]
+so we may choose a subset $K_0$ of size $j+1$ satisfying $U' \subseteq K_0 \subseteq U' \sqcup (W \setminus N)$ (cf.~\cite[Proposition~4.9]{CJ25}). By definition of $N$, $K_0$ is independent in $G$, and $K_0 \cap U = U'$ has cardinality $|U'| \in \{1, \dots, j\}$, so both $K_0 \cap U$ and $K_0 \cap W$ are nonempty. Setting $C = K_0 \sqcup I$ produces a $(q+1)$-independent set of $G$ with $A \cap B \subseteq C \subseteq A \cup B$ and strictly larger intersections $|C \cap A| = |I| + |K_0 \cap U| > |A \cap B|$ and $|C \cap B| = |I| + |K_0 \cap W| > |A \cap B|$. Concatenating the inductively obtained sequences from $A$ to $C$ (inside $A \cup C \subseteq A \cup B$) and from $C$ to $B$ (inside $C \cup B \subseteq A \cup B$) completes the induction.
+
+For the coloring assertion, every proper $(q+1)$-coloring of $\ol{G}[S]$ restricts to a bijection from any $(q+1)$-independent set of $G$ in $S$ onto $\{0, \dots, q\}$. Across a single step $D_t = Q \sqcup \{a\}$ to $D_{t+1} = Q \sqcup \{b\}$ with $|Q| = q$, any proper $(q+1)$-coloring $c$ assigns both $a$ and $b$ the unique color outside $c(Q)$, so $c(b) = c(a)$ and likewise $c'(b) = c'(a)$. Thus $c|_{D_t} = c'|_{D_t}$ implies $c|_{D_{t+1}} = c'|_{D_{t+1}}$, and induction along $D_0, \dots, D_r$ yields $c|_B = c'|_B$.
+\end{proof}
+
+We now reach the crux of the proof. Given two $(q+1)$-independent sets $D_0 = Q \sqcup \{u\}$ and $D_1 = Q \sqcup \{w\}$ sharing $q$ vertices, we align proper $(q+1)$-colorings of $\ol{G}[V \setminus \{w\}]$ and $\ol{G}[V \setminus \{u\}]$ on $Q$. Criticality forces a witness vertex $x$ where the two colorings disagree, and by Lemma~\ref{lem:gallery} any $(q+1)$-independent set $A \ni x$ avoiding $u$ and $w$ must combine with $D_0 \cup D_1$ to exhaust $V$---otherwise a single coloring of the proper subset $A \cup D_0 \cup D_1$ would force the two colorings to agree on $A$.
+
+\begin{lemma}\label{lem:spanning}
+Let $D_0, D_1 \subseteq V$ be two $(q+1)$-independent sets of $G$ with $|D_0 \cap D_1| = q$, and write $Q = D_0 \cap D_1$, $D_0 = Q \sqcup \{u\}$, and $D_1 = Q \sqcup \{w\}$ ($u \neq w$). Then $\{u, w\} \in E$, and there exists a $(q+1)$-independent set $A \subseteq V \setminus \{u, w\}$ of $G$ such that $A \cup D_0 \cup D_1 = V$.
+\end{lemma}
+
+\begin{proof}
+If $\{u, w\} \notin E$, then $Q \sqcup \{u, w\}$ would be a $(q+2)$-independent set of $G$, contradicting $\alpha(G) \le q+1$; hence $\{u, w\} \in E$.
+
+By criticality, $\ol{G}[V \setminus \{w\}]$ admits a proper $(q+1)$-coloring $c_w \colon V \setminus \{w\} \to \{0, \dots, q\}$ and $\ol{G}[V \setminus \{u\}]$ admits a proper $(q+1)$-coloring $c_u \colon V \setminus \{u\} \to \{0, \dots, q\}$. Since $c_w|_{D_0}$ and $c_u|_{D_1}$ are bijections onto $\{0, \dots, q\}$, permuting the color labels of $c_u$ allows us to assume
+\[
+  c_u(z) = c_w(z) \quad \text{for all } z \in Q, \qquad \text{and} \qquad c_u(w) = c_w(u) = c_*.
+\]
+There must exist a vertex $x \in V \setminus \{u, w\}$ such that $c_u(x) = c_*$ and $\{x, u\} \notin E$: otherwise, since $\{w, u\} \in E$ as well, every vertex in $c_u^{-1}(c_*)$ would be adjacent in $G$ to $u$, so extending $c_u$ by setting $\tilde{c}(u) = c_*$ would give a proper $(q+1)$-coloring of $\ol{G}$, contradicting criticality.
+
+For this vertex $x$, properness of $c_u$ on $\ol{G}[V \setminus \{u\}]$ together with $c_u(x) = c_* = c_u(w)$ and $x \neq w$ forces $\{x, w\} \in E$. On the other hand, properness of $c_w$ on $\ol{G}[V \setminus \{w\}]$ together with $\{x, u\} \notin E$ and $x \neq u$ forces $c_w(x) \neq c_w(u) = c_*$, so $c_u(x) \neq c_w(x)$. Applying Lemma~\ref{lem:fq1}(3) to $x \neq u$ yields a $(q+1)$-independent set $A$ of $G$ with $x \in A$ and $u \notin A$. Because $x \in A$, $A$ is independent, and $\{x, w\} \in E$, we also have $w \notin A$; thus $A \subseteq V \setminus \{u, w\}$.
+
+Suppose for contradiction that $S = A \cup D_0 \cup D_1 \subsetneq V$. By criticality, $\ol{G}[S]$ admits a proper $(q+1)$-coloring $\Phi \colon S \to \{0, \dots, q\}$, which after permuting colors satisfies $\Phi|_{D_0} = c_w|_{D_0}$. Since $D_0, D_1 \subseteq S$ share $Q$, the color $\Phi(w)$ must be the unique color outside $\Phi(Q) = c_w(Q)$, namely $\Phi(w) = \Phi(u) = c_w(u) = c_* = c_u(w)$, whence $\Phi|_{D_1} = c_u|_{D_1}$. Because $D_0 \cup A \subseteq S \cap (V \setminus \{w\})$ and $D_1 \cup A \subseteq S \cap (V \setminus \{u\})$, applying Lemma~\ref{lem:gallery} on $D_0 \cup A$ and on $D_1 \cup A$ yields $c_w|_A = \Phi|_A = c_u|_A$. Evaluating at $x \in A$ gives $c_w(x) = c_u(x)$, a contradiction. Therefore $A \cup D_0 \cup D_1 = V$.
+\end{proof}
+
+Combining Lemma~\ref{lem:fq1}(4) with Lemma~\ref{lem:spanning} pins down the exact order $n = 2q+3$. At this threshold, every vertex-deleted graph $G - v$ decomposes into $q+1$ disjoint edges (so $G$ is factor-critical and hence connected), and the spanning-pair relation turns into a deterministic degree-$2$ step from one adjacent pair of $(q+1)$-independent sets to the next.
+
+\begin{lemma}\label{lem:step}
+Under the hypotheses of Theorem~\ref{thm:main}, the following hold:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item We have $n = 2q+3$, and $G$ is connected.
+\item For every pair of $(q+1)$-independent sets $D_0 = Q \sqcup \{u\}$ and $D_1 = Q \sqcup \{w\}$ sharing $q$ vertices ($|Q| = q$, $u \neq w$), the complement $A = V \setminus (Q \sqcup \{u, w\})$ is a $(q+1)$-independent set of $G$, the vertex $w$ satisfies $N_G(w) = \{u, z\}$ for a unique vertex $z \in A$ (so $\degG_G(w) = 2$), and setting $Q' = A \setminus \{z\}$ yields a new pair of $(q+1)$-independent sets $(Q' \sqcup \{w\}, Q' \sqcup \{z\})$ sharing $q$ vertices ($|Q'| = q$, $w \neq z$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $n \ge q+3 \ge 4$, pick distinct vertices $a, b \in V$. Lemma~\ref{lem:fq1}(3) gives $(q+1)$-independent sets $B_0 \ni a$ avoiding $b$ and $B_1 \ni b$ avoiding $a$. Since $B_0 \neq B_1$, the first step of a sequence from $B_0$ to $B_1$ (Lemma~\ref{lem:gallery}) produces an initial pair of $(q+1)$-independent sets $(D_0^*, D_1^*)$ with $|D_0^* \cap D_1^*| = q$. By Lemma~\ref{lem:spanning}, there exists a $(q+1)$-independent set $A^*$ with $V = A^* \cup D_0^* \cup D_1^*$, giving
+\[
+  n \le |A^*| + |D_0^* \cup D_1^*| = (q+1) + (q+2) = 2q+3.
+\]
+Combined with Lemma~\ref{lem:fq1}(4) ($n \ge 2q+3$), this yields $n = 2q+3$.
+
+For every $v \in V$, any partition $V \setminus \{v\} = I_0 \sqcup \dots \sqcup I_q$ into $q+1$ pairwise disjoint cliques of $G$ has $|I_r| \ge 2$ for each $r$ (Lemma~\ref{lem:fq1}(4)) and $\sum_{r=0}^q |I_r| = n - 1 = 2q+2$, forcing $|I_r| = 2$ for every $r$; that is, $G - v$ has a perfect matching, so $G$ is factor-critical. If $V = V_1 \sqcup V_2$ with $V_1, V_2 \neq \emptyset$ had no edges of $G$ between $V_1$ and $V_2$, then since $|V_1| + |V_2| = 2q+3$ is odd, one part---say $V_2$---would have even cardinality $|V_2| \ge 2$ while $|V_1|$ is odd. Picking $v \in V_2$, any perfect matching of $G - v$ would pair the vertices of $V_1$ among themselves, which is impossible since $|V_1|$ is odd. This proves~(1).
+
+For~(2), let $D_0 = Q \sqcup \{u\}$ and $D_1 = Q \sqcup \{w\}$ ($|Q| = q$, $u \neq w$). By Lemma~\ref{lem:spanning}, $\{u, w\} \in E$ and there is a $(q+1)$-independent set $A$ with $A \cup (Q \sqcup \{u, w\}) = V$. Since $|A| + |Q \sqcup \{u, w\}| = (q+1) + (q+2) = 2q+3 = |V|$, the set $A$ is disjoint from $Q \sqcup \{u, w\}$, so $A = V \setminus (Q \sqcup \{u, w\})$. Because $D_0 \cap A = \emptyset$ and $D_0 \neq \emptyset$, we have $D_0 \neq A$, so a sequence $D_0 = E_0, E_1, \dots, E_r = A$ inside $D_0 \sqcup A = V \setminus \{w\}$ (Lemma~\ref{lem:gallery}) has length $r \ge 1$. Then $|E_1| = q+1$, $|E_1 \cap D_0| = q$, and $E_1 \subseteq D_0 \sqcup A$ force $|E_1 \cap A| = 1$, say $E_1 \cap A = \{z\}$ with $z \in A$, whence $D_0 \cup E_1 = D_0 \sqcup \{z\}$. Applying Lemma~\ref{lem:spanning} (and the same cardinality count at $n = 2q+3$) to the adjacent pair $(D_0, E_1)$ shows that $V \setminus (D_0 \cup E_1) = (A \setminus \{z\}) \sqcup \{w\}$ is a $(q+1)$-independent set of $G$.
+
+Inspecting adjacency to $w$ across the partition $V = Q \sqcup \{u, w\} \sqcup (A \setminus \{z\}) \sqcup \{z\}$, we see that $w$ has no neighbor in $Q$ (since $D_1 = Q \sqcup \{w\}$ is independent), is adjacent to $u$, has no neighbor in $A \setminus \{z\}$ (since $(A \setminus \{z\}) \sqcup \{w\}$ is independent), and must be adjacent to $z$ (otherwise $A \sqcup \{w\}$ would be a $(q+2)$-independent set, contradicting $\alpha(G) \le q+1$). Hence $N_G(w) = \{u, z\}$ with $u \notin A$ and $z \in A$, which uniquely determines $z \in A$, gives $u \neq z$ and $\degG_G(w) = 2$, and makes $Q' = A \setminus \{z\}$ yield the adjacent pair $(Q' \sqcup \{w\}, Q' \sqcup \{z\})$ of $(q+1)$-independent sets with $w \neq z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Starting from an initial adjacent pair $(Q_0 \sqcup \{u_0\}, Q_0 \sqcup \{u_1\})$ of $(q+1)$-independent sets (constructed in the proof of Lemma~\ref{lem:step}(1)), iterate Lemma~\ref{lem:step}(2) to obtain triples $(Q_t, u_t, u_{t+1})$ for all $t \ge 0$ such that $\{u_0, u_1\} \in E$ and, for every $t \ge 1$, $N_G(u_t) = \{u_{t-1}, u_{t+1}\}$ with $u_{t-1} \neq u_{t+1}$. In particular, $u_{t+1} \neq u_t$ (by looplessness) and $u_{t+2} \neq u_t$ for all $t \ge 0$.
+
+By finiteness of $V$, let $j \ge 1$ be the smallest index such that $u_j = u_i$ for some $0 \le i < j$. Since $u_j \neq u_{j-1}$ and (if $j \ge 2$) $u_j \neq u_{j-2}$, we have $L = j - i \ge 3$ and $j \ge 3$. Set $p_k = u_{i+k}$ for $0 \le k < L$ and $S = \{p_0, \dots, p_{L-1}\}$; by minimality of $j$, the vertices $p_0, \dots, p_{L-1}$ are pairwise distinct. For $1 \le k \le L - 2$, we have $i + k \ge 1$ and hence $N_G(p_k) = \{u_{i+k-1}, u_{i+k+1}\} = \{p_{k-1}, p_{k+1}\}$. For $k = L - 1$, $j - 1 \ge 2$ gives $N_G(p_{L-1}) = \{u_{j-2}, u_j\} = \{p_{L-2}, p_0\}$. Finally, for $k = 0$, $p_0 = u_i = u_j$ ($j \ge 3$) satisfies $N_G(p_0) = N_G(u_j) = \{u_{j-1}, u_{j+1}\} = \{p_{L-1}, u_{j+1}\}$; since $\{u_i, u_{i+1}\} \in E$, we have $p_1 = u_{i+1} \in N_G(p_0)$, and $L \ge 3$ implies $p_1 \neq p_{L-1}$, forcing $u_{j+1} = p_1$ and $N_G(p_0) = \{p_{L-1}, p_1\}$.
+
+Thus every vertex $p_k \in S$ has exact neighborhood $\{p_{(k-1)\bmod L}, p_{(k+1)\bmod L}\} \subseteq S$. No edge of $G$ joins $S \neq \emptyset$ to $V \setminus S$, so connectedness of $G$ (Lemma~\ref{lem:step}(1)) forces $S = V$ and $L = |V| = 2q+3$. The bijection $k \mapsto p_k$ therefore exhibits $G \cong C_{2q+3}$.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at \url{https://doi.org/10.5281/zenodo.24877992}.
+
+\begin{thebibliography}{9}
+
+\bibitem{CJ25}
+J.~Choe and J.~Jung, \emph{A Fr\"{o}berg type theorem for higher secant complexes}, arXiv:2502.20987, 2025.
+
+\bibitem{CRST06}
+M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas, \emph{The strong perfect graph theorem}, Ann. of Math. (2) \textbf{164} (2006), no.~1, 51--229.
+
+\bibitem{EGHP05}
+D.~Eisenbud, M.~Green, K.~Hulek, and S.~Popescu, \emph{Restricting linear syzygies: algebra and geometry}, Compos. Math. \textbf{141} (2005), no.~6, 1460--1478.
+
+\bibitem{Fro90}
+R.~Fr\"{o}berg, \emph{On Stanley--Reisner rings}, Topics in Algebra, Part~2 (Warsaw, 1988), Banach Center Publ., vol.~26, Part~2, PWN, Warsaw, 1990, pp.~57--70.
+
+\bibitem{LP77}
+L.~Lov\'{a}sz and M.~D.~Plummer, \emph{On minimal elementary bipartite graphs}, J. Combin. Theory Ser.~B \textbf{23} (1977), no.~1, 127--138.
+
+\bibitem{SU00}
+A.~Simis and B.~Ulrich, \emph{On the ideal of an embedded join}, J. Algebra \textbf{226} (2000), no.~1, 1--14.
+
+\bibitem{SS06}
+B.~Sturmfels and S.~Sullivant, \emph{Combinatorial secant varieties}, Pure Appl. Math.~Q. \textbf{2} (2006), no.~3, 867--891.
+
+\end{thebibliography}
+
+\end{document}

@@ -2,12 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
-  description: >-
-    Complete, sorry-free Lean 4 / Mathlib formalization answering Question 7.1 of Choe and Jung
-    ("A Fröberg type theorem for higher secant complexes", arXiv:2502.20987) affirmatively for
-    every integer q >= 3: every finite simple graph that is F_{q,1}-, F_{q,2}-, and C_{2q+3}-free
-    is F_{q+1,1}-free.
+  name: "Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes"
+  description: "Question 7.1 of Choe and Jung (A Fröberg type theorem for higher secant complexes, arXiv:2502.20987) asks whether for every integer q ≥ 3, every F_q,1-, F_q,2-, and C_2q+3-free finite simple graph is necessarily F_q+1,1-free. We answer this question affirmatively by proving a sharper classification valid for all q ≥ 1: among F_q,1- and F_q,2-free finite simple graphs, the odd cycle C_2q+3 is the unique member of F_q+1,1. Consequently, the lower-secant assumption in Corollary 1.4 of Choe and Jung can be removed unconditionally, so property N_q+1,p of S(σ_q Δ) always implies property N_q+2,p-2 of S(σ_q+1 Δ) for all q ≥ 1 and p ≥ 3. Our proof is completely elementary and avoids the Strong Perfect Graph Theorem: gallery connectivity from F_q,2-freeness locks proper (q+1)-colorings of vertex-deleted complements, forcing |V(G)| = 2q+3, factor-critical connectedness, and a deterministic degree-2 cycle walk yielding G ≅ C_2q+3."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -16,17 +12,17 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.AC"]
-  msc2020: ["05C15", "05C69", "13F55"]
+  msc2020: ["05C15", "05C69", "13F55", "05E45"]
 
 sources:
-  - title: "An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes"
+  - title: "Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/choe-jung-2502-20987-q71"
     type: "original-proof"
-    location: "https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/main/NOTE.pdf"
+    location: "https://github.com/linh-math-proofs/choe-jung-2502-20987-q71/blob/main/RESEARCH_NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf at the repository root. Zenodo archive: https://doi.org/10.5281/zenodo.24877992."
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
     license: "Apache-2.0"
   - title: "A Fröberg type theorem for higher secant complexes"
     authors:
@@ -36,16 +32,13 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2502.20987"
     relationship: "background"
-    note: "Poses Question 7.1 (Section 7)."
+    note: "arXiv:2502.20987v2 [math.AC, math.AG, math.CO] (May 2025), Section 7, Question 7.1 asks whether for every integer q ≥ 3, every F_{q,1}-, F_{q,2}-, and C_{2q+3}-free finite simple graph is F_{q+1,1}-free. Answered affirmatively, sharpening to the uniqueness classification G ≅ C_{2q+3} for all q ≥ 1 and removing the lower-secant hypothesis from Corollary 1.4."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: >-
-    Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound)
-    settling ChoeJung2502.main_target with ChoeJung2502.answer = true, formalizing the affirmative
-    answer to Question 7.1 for every integer q >= 3.
+  scope: "Proves ChoeJung2502.main_target with ChoeJung2502.answer = true, establishing SecantChordalStepQuestion for all n q : ℕ with 3 ≤ q and all G : SimpleGraph (Fin n): if IsFq1Free G q, IsFq2Free G q, and ¬ HasInducedCycle G (2 * q + 3), then IsFq1Free G (q + 1). Independently verified via math-check using only standard Lean axioms (propext, Classical.choice, Quot.sound). All internal helper theorems in HelperStructure.lean and HelperMonodromy.lean are proved for 1 ≤ q."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -57,35 +50,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "AI-assisted proof search and Lean 4.35.0 formalization verified with Comparator and NanoDa."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build, leanchecker, and Comparator + NanoDa."
+  notes: "The language model Gemini 4 Neon did the heavy lifting on the proof, simplification, formalization, and prose. The archived Lean proof of ChoeJung2502.main_target was independently verified via math-check using only standard axioms (propext, Classical.choice, Quot.sound), and an independent Python script (verify_alt.py) cross-checks the graph-theoretic definitions, hypothesis necessity witnesses, and proof invariants on small graphs."
 
 fidelity:
-  divergences: "None; formalizes the graph-theoretic statement of Question 7.1 of arXiv:2502.20987v2 using its Definitions 1.1, 4.1 and 4.6."
+  divergences: "Three transparent differences between the archived Lean formalization and the Research Note: (1) The target proposition SecantChordalStepQuestion quantifies over 3 ≤ q matching Question 7.1 verbatim (while internal lemmas such as endgame_hasInducedCycle hold for 1 ≤ q), whereas Theorem 1 in the Research Note states the classification G ≅ C_{2q+3} directly for all q ≥ 1. (2) The Lean proof in HelperMonodromy.lean obtains the upper bound n = 2q + 3 via global gallery monodromy (monodromy_spanning_step) and proves 2-regularity globally before extracting a longest simple path (endgame_hasInducedCycle), whereas the Research Note presents a shorter prose proof using a direct two-deletion coloring comparison (Lemma 5), factor-critical connectedness at n = 2q + 3 (Lemma 6(1)), and a deterministic gallery-step cycle walk (Lemma 6(2)). (3) The algebraic consequence Corollary 2(b) removing the lower-secant assumption from Corollary 1.4 of Choe and Jung (via their Theorem 1.3, Lemma 2.10, and Proposition 4.19) is deduced in prose from the formalized graph-theoretic theorem and is not separately formalized in Lean."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Audited line-by-line against arXiv:2502.20987v2, Section 1, Section 4 and Question 7.1."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "ChoeJung2502"
   statements:
-    - source: "Question 7.1: F_{q,1}-, F_{q,2}- and C_{2q+3}-free graphs are F_{q+1,1}-free"
+    - source: "Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes"
       lean: "ChoeJung2502.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved positively (ChoeJung2502.answer = true) in Solution.lean via HelperStructure and HelperMonodromy."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
-acknowledgements: >-
-  Question posed by Junho Choe and Jaewoo Jung. Built on Lean 4 and Mathlib.
+acknowledgements: "Built on Lean 4 and Mathlib."

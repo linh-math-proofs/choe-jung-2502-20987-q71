@@ -1,7 +1,6 @@
-name = "choe_jung_secant_q71"
+name = "attempt_ws"
 version = "0.1.0"
-keywords = ["math"]
-defaultTargets = ["Defs", "HelperStructure", "HelperMonodromy", "Challenge", "Solution"]
+defaultTargets = ["Defs", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -26,9 +25,9 @@ name = "HelperMonodromy"
 roots = ["HelperMonodromy"]
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
-
-[[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

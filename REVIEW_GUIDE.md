@@ -1,6 +1,6 @@
-# Review guide: An Affirmative Answer to Question 7.1 of Choe and Jung on Higher Secant Complexes
+# Review guide: Uniqueness of the Odd-Cycle Obstruction for Higher Secant Complexes
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
 - **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24877992](https://doi.org/10.5281/zenodo.24877992)
 - **Source problem:** [arXiv:2502.20987](https://arxiv.org/abs/2502.20987)
@@ -20,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `ChoeJung2502.main_target`
 - **Exported answer/definition(s):** `ChoeJung2502.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -195,10 +195,36 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound) settling ChoeJung2502.main_target with ChoeJung2502.answer = true, formalizing the affirmative answer to Question 7.1 for every integer q >= 3.
-- **Statement divergences from source paper:** None; formalizes the graph-theoretic statement of Question 7.1 of arXiv:2502.20987v2 using its Definitions 1.1, 4.1 and 4.6.
+| Lean | Paper |
+|---|---|
+| `ChoeJung2502.IsClique` | Clique C ⊆ V in G (pairwise adjacent vertices) |
+| `ChoeJung2502.IsIndepSet` | Independent set I ⊆ V in G (pairwise non-adjacent vertices) |
+| `ChoeJung2502.IsCliqueCoverable` | q-clique-coverability of W ⊆ V in G (equivalently proper q-colorability of the complement of G[W]) |
+| `ChoeJung2502.InducesFq1` | Induced subgraph G[W] belongs to F_{q,1} (not K̄_{q+1}, not q-clique-coverable, every proper subset q-clique-coverable) |
+| `ChoeJung2502.IsFq1Free` | F_{q,1}-freeness of G |
+| `ChoeJung2502.IsElemBipartiteWith` | Elementary bipartite graph on balanced bipartition U ⊔ W of order 2j + 2 |
+| `ChoeJung2502.IsElemBipartite` | Induced subgraph G[S] is elementary bipartite of order 2j + 2 |
+| `ChoeJung2502.InducesFq2` | Induced subgraph G[T] belongs to F_{q,2} (disjoint union H ⊔ K̄_{q-j} with 1 ≤ j ≤ q and H elementary bipartite of order 2j + 2) |
+| `ChoeJung2502.IsFq2Free` | F_{q,2}-freeness of G |
+| `ChoeJung2502.HasInducedCycle` | Existence of an induced cycle C_m (m ≥ 3) in G |
+| `ChoeJung2502.SecantChordalStepQuestion` | Question 7.1 of Choe and Jung: for q ≥ 3, every F_{q,1}-, F_{q,2}-, and C_{2q+3}-free finite simple graph is F_{q+1,1}-free (Corollary 2(a) for q ≥ 3) |
+| `ChoeJung2502.heredity_to_univ` | Reduction from an induced subgraph G_0[W_0] ∈ F_{q+1,1} to a critical graph G on V = W_0 |
+| `ChoeJung2502.crit_card_ge` | Vertex lower bound n ≥ 2q + 3 from F_{q,1}-freeness and criticality (Lemma 3(4)) |
+| `ChoeJung2502.crit_connected` | Connectedness of the critical graph G (proved directly from F_{q,1}-freeness in Lean; via factor-criticality in Lemma 6(1)) |
+| `ChoeJung2502.GalleryIn` | Sequence D_0, ..., D_r of (q+1)-independent sets with |D_t ∩ D_{t+1}| = q inside a bounding set |
+| `ChoeJung2502.gallery_exists` | Gallery connectivity between any two (q+1)-independent sets inside their union from F_{q,2}-freeness (Lemma 4) |
+| `ChoeJung2502.monodromy_spanning_step` | Existence of adjacent (q+1)-independent sets D, D' with A ∪ D ∪ D' = V (monodromy counterpart of Lemma 5) |
+| `ChoeJung2502.endgame_hasInducedCycle` | Pinning down n = 2q + 3, 2-regularity, and extracting an induced cycle C_{2q+3} (Theorem 1) |
+| `ChoeJung2502.answer` | Boolean witness true (affirmative answer to Question 7.1) |
+| `ChoeJung2502.main_target` | Main target theorem settling Question 7.1 affirmatively for all q ≥ 3 (Corollary 2(a)) |
+
+- **Formalized scope:** Proves ChoeJung2502.main_target with ChoeJung2502.answer = true, establishing SecantChordalStepQuestion for all n q : ℕ with 3 ≤ q and all G : SimpleGraph (Fin n): if IsFq1Free G q, IsFq2Free G q, and ¬ HasInducedCycle G (2 * q + 3), then IsFq1Free G (q + 1). Independently verified via math-check using only standard Lean axioms (propext, Classical.choice, Quot.sound). All internal helper theorems in HelperStructure.lean and HelperMonodromy.lean are proved for 1 ≤ q.
+- **Mechanization boundary:** The affirmative resolution of Question 7.1 for all integers q ≥ 3 and all finite simple graphs (ChoeJung2502.main_target with ChoeJung2502.answer = true) is formally verified in Lean using only standard axioms across Defs.lean, HelperStructure.lean, HelperMonodromy.lean, and Solution.lean. The standalone classification statement G ≅ C_{2q+3} at q = 1, 2 (though all internal helper lemmas hold for q ≥ 1), the simplified two-deletion coloring presentation in Lemmas 5 and 6 of the Research Note, and the algebraic deduction of Corollary 2(b) from Choe and Jung's Theorem 1.3, Lemma 2.10, and Proposition 4.19 are proved in prose in the Research Note.
+- **Statement divergences from source paper:** Three transparent differences between the archived Lean formalization and the Research Note: (1) The target proposition SecantChordalStepQuestion quantifies over 3 ≤ q matching Question 7.1 verbatim (while internal lemmas such as endgame_hasInducedCycle hold for 1 ≤ q), whereas Theorem 1 in the Research Note states the classification G ≅ C_{2q+3} directly for all q ≥ 1. (2) The Lean proof in HelperMonodromy.lean obtains the upper bound n = 2q + 3 via global gallery monodromy (monodromy_spanning_step) and proves 2-regularity globally before extracting a longest simple path (endgame_hasInducedCycle), whereas the Research Note presents a shorter prose proof using a direct two-deletion coloring comparison (Lemma 5), factor-critical connectedness at n = 2q + 3 (Lemma 6(1)), and a deterministic gallery-step cycle walk (Lemma 6(2)). (3) The algebraic consequence Corollary 2(b) removing the lower-secant assumption from Corollary 1.4 of Choe and Jung (via their Theorem 1.3, Lemma 2.10, and Proposition 4.19) is deduced in prose from the formalized graph-theoretic theorem and is not separately formalized in Lean.
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines cliques, independent sets, q-clique-coverability, the forbidden families F_{q,1} and F_{q,2}, induced cycles, and the target proposition SecantChordalStepQuestion. HelperStructure.lean proves the heredity pullback to a critical graph on Fin n (heredity_to_univ) together with α(G) ≤ q + 1, minimum degree at least 1, clique avoidance, vertex separation by (q+1)-independent sets, the lower bound n ≥ 2q + 3 (crit_card_ge), and connectedness (crit_connected) from F_{q,1}-freeness. HelperMonodromy.lean builds gallery connectivity from F_{q,2}-freeness (gallery_exists), proves the spanning-pair theorem via coloring monodromy (monodromy_spanning_step), and deduces n = 2q + 3, 2-regularity, and an induced (2q+3)-cycle (endgame_hasInducedCycle), which Solution.lean combines to close main_target.
 
 Total Lean source: **5 modules** (**2,586 lines**).
 
